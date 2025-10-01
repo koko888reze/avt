@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Автобусы в Польше</h1>
+<div class="grid">
+  {% for bus in buses %}
+  <div class="card">
+    {% if bus.image_url %}
+    <img class="card-img" src="{{ bus.image_url }}" alt="{{ bus.title }}" />
+    {% endif %}
+    <div class="card-body">
+      <h3>{{ bus.title }}</h3>
+      <p class="muted">Город: {{ bus.location }}</p>
+      <p><strong>{{ bus.price }} PLN</strong></p>
+      <a class="btn" href="/bus/{{ bus.id }}">Подробнее и заказать</a>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<article class="detail">
+  {% if bus.image_url %}
+  <img class="hero" src="{{ bus.image_url }}" alt="{{ bus.title }}" />
+  {% endif %}
+  <h1>{{ bus.title }}</h1>
+  <p class="muted">Город: {{ bus.location }}</p>
+  <p>{{ bus.description }}</p>
+  <p><strong>Цена: {{ bus.price }} PLN</strong></p>
+
+  <h2>Оформить заказ</h2>
+  <form method="post" action="/order" class="form">
+    <input type="hidden" name="bus_id" value="{{ bus.id }}" />
+    <label>
+      Имя и фамилия
+      <input name="customer_name" required />
+    </label>
+    <label>
+      Телефон (с кодом страны)
+      <input name="phone" required />
+    </label>
+    <label>
+      Email (необязательно)
+      <input type="email" name="email" />
+    </label>
+    <button class="btn" type="submit">Отправить заказ</button>
+  </form>
+</article>
+{% endblock %}

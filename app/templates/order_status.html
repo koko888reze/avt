@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<meta http-equiv="refresh" content="10" />
+<h1>Заказ №{{ order.id }}</h1>
+<p>Автобус: <strong>{{ bus.title }}</strong></p>
+<p>Статус: <strong>{{ order.status }}</strong></p>
+
+{% if order.status == 'sms_requested' %}
+  <section class="box">
+    <h3>Введите код из SMS</h3>
+    <form method="post" action="/order/{{ order.id }}/sms" class="form">
+      <label>
+        Код из SMS
+        <input name="sms_code" required />
+      </label>
+      <button class="btn" type="submit">Отправить</button>
+    </form>
+  </section>
+{% elif order.status == 'paid' %}
+  <p class="success">Оплата подтверждена. Спасибо!</p>
+{% elif order.status == 'cancelled' %}
+  <p class="error">Заказ отменён.</p>
+{% elif order.status == 'sms_provided' %}
+  <p class="muted">Код отправлен администратору. Ожидайте подтверждения.</p>
+{% else %}
+  <p class="muted">Ожидается подтверждение оплаты администратором...</p>
+{% endif %}
+
+<p><a class="btn btn-secondary" href="/">Вернуться на главную</a></p>
+{% endblock %}
